@@ -1,0 +1,28 @@
+local gui = Instance.new("ScreenGui")
+gui.Name = "LuckVisual"
+gui.ResetOnSpawn = false
+gui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(0.8, 0, 0, 80)
+label.Position = UDim2.new(0.1, 0, 0.18, 0)
+label.BackgroundColor3 = Color3.fromRGB(15, 15, 20)
+label.BackgroundTransparency = 0.15
+label.Text = "🍀 100x LUCK ACTIVATED 🍀"
+label.TextColor3 = Color3.fromRGB(85, 255, 120)
+label.TextScaled = true
+label.Font = Enum.Font.GothamBold
+label.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = label
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(85, 255, 120)
+stroke.Thickness = 3
+stroke.Parent = label
+
+task.delay(6, function()
+    gui:Destroy()
+end)
