@@ -1,0 +1,157 @@
+-- ALYA | 100x Luck Visual
+-- LocalScript in StarterPlayerScripts
+
+local player = game:GetService("Players").LocalPlayer
+local Tween = game:GetService("TweenService")
+local gui = Instance.new("ScreenGui")
+gui.Name = "AlyaLuck"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 999
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function make(class, parent, props)
+    local obj = Instance.new(class)
+    for k,v in pairs(props) do
+        obj[k] = v
+    end
+    obj.Parent = parent
+    return obj
+end
+
+local function round(obj, radius)
+    make("UICorner", obj, {
+        CornerRadius = UDim.new(0, radius)
+    })
+end
+
+local blue = Color3.fromRGB(65, 185, 255)
+local dark = Color3.fromRGB(17, 22, 35)
+local purple = Color3.fromRGB(175, 80, 255)
+
+local panel = make("Frame", gui, {
+    Size = UDim2.fromOffset(250, 255),
+    Position = UDim2.new(0, 15, 0.5, -127),
+    BackgroundColor3 = dark
+})
+round(panel, 14)
+
+make("UIStroke", panel, {
+    Color = blue,
+    Thickness = 2
+})
+
+local function label(parent, txt, x, y, w, h, color)
+    return make("TextLabel", parent, {
+        Position = UDim2.fromOffset(x,y),
+        Size = UDim2.fromOffset(w,h),
+        BackgroundTransparency = 1,
+        Text = txt,
+        TextColor3 = color,
+        Font = Enum.Font.GothamBold,
+        TextSize = 17
+    })
+end
+
+local function button(parent, txt, x,y,w,h,color)
+    local b = make("TextButton", parent, {
+        Position = UDim2.fromOffset(x,y),
+        Size = UDim2.fromOffset(w,h),
+        BackgroundColor3 = color,
+        Text = txt,
+        TextColor3 = Color3.new(1,1,1),
+        Font = Enum.Font.GothamBold,
+        TextSize = 15
+    })
+    round(b, 9)
+    return b
+end
+
+label(panel, "ALYA | LUCK HUB", 10,5,195,38,blue)
+local close = button(panel, "X", 210,8,30,30,dark)
+
+local luck = button(panel, "100x Luck: ON",
+    10,50,230,36,Color3.fromRGB(30,145,95))
+
+local myth = button(panel, "Mythical Only: ON",
+    10,94,230,36,purple)
+
+local roll = button(panel, "Visual Fruit Roll",
+    10,140,230,40,Color3.fromRGB(35,100,190))
+
+local status = label(panel, "READY", 10,190,230,45,blue)
+
+local enabled = true
+local mythOnly = true
+
+luck.Activated:Connect(function()
+    enabled = not enabled
+    luck.Text = enabled and "100x Luck: ON" or "100x Luck: OFF"
+    luck.BackgroundColor3 = enabled
+        and Color3.fromRGB(30,145,95)
+        or Color3.fromRGB(80,80,80)
+end)
+
+myth.Activated:Connect(function()
+    mythOnly = not mythOnly
+    myth.Text = mythOnly and "Mythical Only: ON"
+        or "Mythical Only: OFF"
+end)
+
+local open = button(gui, "ALYA", 12,0,65,36,blue)
+open.Position = UDim2.new(0,12,0.5,0)
+open.Visible = false
+
+close.Activated:Connect(function()
+    panel.Visible = false
+    open.Visible = true
+end)
+
+open.Activated:Connect(function()
+    panel.Visible = true
+    open.Visible = false
+end)
+
+local fruits = {
+    "Dragon", "Kitsune", "Leopard",
+    "Dough", "Gas", "Control", "Venom"
+}
+
+local reveal = make("TextLabel", gui, {
+    Size = UDim2.fromOffset(300,85),
+    Position = UDim2.new(0.5,-150,0.2,0),
+    BackgroundColor3 = dark,
+    TextColor3 = purple,
+    Font = Enum.Font.GothamBlack,
+    TextScaled = true,
+    Visible = false
+})
+round(reveal, 14)
+
+local glow = make("UIStroke", reveal, {
+    Color = purple,
+    Thickness = 3
+})
+
+local busy = false
+
+roll.Activated:Connect(function()
+    if busy or not enabled then return end
+    busy = true
+
+    local fruit = fruits[math.random(1,#fruits)]
+    reveal.Text = fruit .. " | MYTHICAL"
+    reveal.Visible = true
+    reveal.Size = UDim2.fromOffset(220,60)
+    reveal.Position = UDim2.new(0.5,-110,0.2,0)
+
+    Tween:Create(reveal, TweenInfo.new(0.3), {
+        Size = UDim2.fromOffset(300,85),
+        Position = UDim2.new(0.5,-150,0.2,0)
+    }):Play()
+
+    status.Text = "MYTHICAL REVEALED"
+    task.wait(3)
+    reveal.Visible = false
+    status.Text = "READY"
+    busy = false
+end)
