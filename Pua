@@ -1,0 +1,130 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+local ALYA_LOGO = "rbxassetid://YOUR_IMAGE_ID"
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "AlyaLuck"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Alya Logo Button
+local logo = Instance.new("ImageButton")
+logo.Size = UDim2.fromOffset(65, 65)
+logo.Position = UDim2.new(0, 15, 0.45, 0)
+logo.BackgroundColor3 = Color3.fromRGB(30, 15, 35)
+logo.Image = ALYA_LOGO
+logo.Parent = gui
+
+Instance.new("UICorner", logo).CornerRadius =
+    UDim.new(1, 0)
+
+-- Main Window
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(300, 160)
+main.Position = UDim2.new(0.5, -150, 0.5, -80)
+main.BackgroundColor3 = Color3.fromRGB(20, 12, 25)
+main.BackgroundTransparency = 0.15
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius =
+    UDim.new(0, 16)
+
+local stroke = Instance.new("UIStroke", main)
+stroke.Color = Color3.fromRGB(255, 80, 180)
+stroke.Thickness = 2
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "ALYA | 100X LUCK"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 22
+title.TextColor3 = Color3.fromRGB(255, 100, 200)
+title.Parent = main
+
+-- Close Button
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(25, 25)
+close.Position = UDim2.new(1, -30, 0, 5)
+close.BackgroundTransparency = 1
+close.Text = "×"
+close.TextColor3 = Color3.new(1, 1, 1)
+close.TextSize = 24
+close.Parent = main
+
+-- Percentage
+local percent = Instance.new("TextLabel")
+percent.Size = UDim2.new(1, 0, 0, 45)
+percent.Position = UDim2.fromOffset(0, 42)
+percent.BackgroundTransparency = 1
+percent.Text = "1%"
+percent.TextColor3 = Color3.new(1, 1, 1)
+percent.Font = Enum.Font.GothamBold
+percent.TextSize = 32
+percent.Parent = main
+
+-- Progress Bar
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(0.85, 0, 0, 12)
+bar.Position = UDim2.new(0.075, 0, 0, 95)
+bar.BackgroundColor3 = Color3.fromRGB(55, 35, 55)
+bar.Parent = main
+
+Instance.new("UICorner", bar).CornerRadius =
+    UDim.new(1, 0)
+
+local fill = Instance.new("Frame")
+fill.Size = UDim2.fromScale(0.01, 1)
+fill.BackgroundColor3 = Color3.fromRGB(255, 70, 180)
+fill.Parent = bar
+
+Instance.new("UICorner", fill).CornerRadius =
+    UDim.new(1, 0)
+
+-- Status
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, 0, 0, 25)
+status.Position = UDim2.fromOffset(0, 120)
+status.BackgroundTransparency = 1
+status.Text = "Loading 100x Luck..."
+status.TextColor3 = Color3.fromRGB(220, 180, 210)
+status.Font = Enum.Font.Gotham
+status.TextSize = 14
+status.Parent = main
+
+-- Open / Close
+logo.MouseButton1Click:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+close.MouseButton1Click:Connect(function()
+    main.Visible = false
+end)
+
+-- Random 5–10 Minute Loading
+local duration = math.random(300, 600)
+local start = os.clock()
+
+while true do
+    local elapsed = os.clock() - start
+    local progress = math.clamp(elapsed / duration, 0, 1)
+    local value = math.floor(1 + progress * 98)
+
+    percent.Text = value .. "%"
+
+    TweenService:Create(
+        fill,
+        TweenInfo.new(0.3),
+        {Size = UDim2.fromScale(value / 100, 1)}
+    ):Play()
+
+    if progress >= 1 then
+        status.Text = "Loading Complete"
+        break
+    end
+
+    task.wait(0.3)
+end
