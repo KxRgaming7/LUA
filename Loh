@@ -1,0 +1,176 @@
+-- ALYA HUB | PVP EDITION
+-- UI Interface
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "AlyaHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function create(class, parent, props)
+    local obj = Instance.new(class)
+    for k,v in pairs(props) do
+        obj[k] = v
+    end
+    obj.Parent = parent
+    return obj
+end
+
+local function corner(obj)
+    create("UICorner", obj, {
+        CornerRadius = UDim.new(0, 10)
+    })
+end
+
+local red = Color3.fromRGB(220, 20, 45)
+local black = Color3.fromRGB(15, 15, 20)
+local gray = Color3.fromRGB(35, 35, 43)
+local white = Color3.fromRGB(235, 235, 245)
+
+local main = create("Frame", gui, {
+    Size = UDim2.fromScale(0.75, 0.72),
+    Position = UDim2.fromScale(0.125, 0.14),
+    BackgroundColor3 = black,
+    BorderSizePixel = 0
+})
+corner(main)
+
+create("UIStroke", main, {
+    Color = red,
+    Thickness = 2
+})
+
+local header = create("TextLabel", main, {
+    Size = UDim2.fromScale(1, 0.12),
+    BackgroundColor3 = red,
+    Text = "ALYA HUB | PVP EDITION",
+    TextColor3 = white,
+    Font = Enum.Font.GothamBold,
+    TextScaled = true
+})
+corner(header)
+
+local close = create("TextButton", main, {
+    Size = UDim2.fromScale(0.07, 0.09),
+    Position = UDim2.fromScale(0.92, 0.015),
+    BackgroundColor3 = black,
+    Text = "X",
+    TextColor3 = white
+})
+corner(close)
+
+local logo = create("TextButton", gui, {
+    Size = UDim2.fromOffset(55, 55),
+    Position = UDim2.fromScale(0.02, 0.45),
+    BackgroundColor3 = red,
+    Text = "ALYA",
+    TextColor3 = white,
+    Font = Enum.Font.GothamBold
+})
+corner(logo)
+
+local sidebar = create("Frame", main, {
+    Size = UDim2.fromScale(0.25, 0.82),
+    Position = UDim2.fromScale(0.02, 0.15),
+    BackgroundColor3 = gray
+})
+corner(sidebar)
+
+local content = create("Frame", main, {
+    Size = UDim2.fromScale(0.68, 0.82),
+    Position = UDim2.fromScale(0.30, 0.15),
+    BackgroundColor3 = gray
+})
+corner(content)
+
+local title = create("TextLabel", content, {
+    Size = UDim2.fromScale(1, 0.12),
+    BackgroundTransparency = 1,
+    Text = "PvP Dashboard",
+    TextColor3 = white,
+    Font = Enum.Font.GothamBold,
+    TextScaled = true
+})
+
+local pages = {
+    Dashboard = {"Welcome to Alya Hub"},
+    Fruits = {"Dragon", "Kitsune", "Dough", "Control"},
+    Swords = {"CDK", "Yama", "Tushita"},
+    Styles = {"Godhuman", "Sanguine Art", "Electric Claw"},
+    Combos = {"Combo Slot 1", "Combo Slot 2"},
+    Settings = {"Sound", "Interface"}
+}
+
+local tabs = {
+    "Dashboard", "Fruits", "Swords",
+    "Styles", "Combos", "Settings"
+}
+
+local panel = create("ScrollingFrame", content, {
+    Size = UDim2.fromScale(0.94, 0.82),
+    Position = UDim2.fromScale(0.03, 0.15),
+    BackgroundTransparency = 1,
+    CanvasSize = UDim2.new(),
+    AutomaticCanvasSize = Enum.AutomaticSize.Y,
+    ScrollBarThickness = 3
+})
+
+create("UIListLayout", panel, {
+    Padding = UDim.new(0, 8)
+})
+
+local function openTab(name)
+    title.Text = name
+
+    for _, obj in ipairs(panel:GetChildren()) do
+        if obj:IsA("TextButton") then
+            obj:Destroy()
+        end
+    end
+
+    for _, item in ipairs(pages[name]) do
+        local btn = create("TextButton", panel, {
+            Size = UDim2.new(1, -5, 0, 42),
+            BackgroundColor3 = black,
+            TextColor3 = white,
+            Text = item,
+            Font = Enum.Font.GothamMedium,
+            TextSize = 16
+        })
+        corner(btn)
+
+        btn.Activated:Connect(function()
+            btn.BackgroundColor3 = red
+            btn.Text = item .. " ✓"
+        end)
+    end
+end
+
+for i, name in ipairs(tabs) do
+    local btn = create("TextButton", sidebar, {
+        Size = UDim2.new(0.94, 0, 0.13, 0),
+        Position = UDim2.fromScale(0.03, (i-1)*0.15),
+        BackgroundColor3 = black,
+        TextColor3 = white,
+        Text = name,
+        TextScaled = true,
+        Font = Enum.Font.GothamBold
+    })
+    corner(btn)
+
+    btn.Activated:Connect(function()
+        openTab(name)
+    end)
+end
+
+close.Activated:Connect(function()
+    main.Visible = false
+end)
+
+logo.Activated:Connect(function()
+    main.Visible = not main.Visible
+end)
+
+openTab("Dashboard")
