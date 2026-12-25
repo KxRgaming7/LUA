@@ -1,0 +1,80 @@
+local player = game:GetService("Players").LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "LuckVisual"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 100
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function round(obj, radius)
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, radius)
+    c.Parent = obj
+end
+
+local panel = Instance.new("Frame")
+panel.Size = UDim2.fromOffset(280, 150)
+panel.Position = UDim2.new(0.5, -140, 0.25, 0)
+panel.BackgroundColor3 = Color3.fromRGB(20, 23, 25)
+panel.Parent = gui
+round(panel, 14)
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(70, 255, 110)
+stroke.Thickness = 2
+stroke.Parent = panel
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 0, 45)
+title.Position = UDim2.fromOffset(10, 5)
+title.BackgroundTransparency = 1
+title.Text = "100x LUCK"
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 26
+title.TextColor3 = Color3.fromRGB(70, 255, 110)
+title.Parent = panel
+
+local toggle = Instance.new("TextButton")
+toggle.Size = UDim2.new(1, -30, 0, 45)
+toggle.Position = UDim2.fromOffset(15, 85)
+toggle.Text = "Visual: ON"
+toggle.Font = Enum.Font.GothamBold
+toggle.TextSize = 18
+toggle.TextColor3 = Color3.new(1, 1, 1)
+toggle.BackgroundColor3 = Color3.fromRGB(25, 155, 65)
+toggle.Parent = panel
+round(toggle, 10)
+
+local enabled = true
+toggle.Activated:Connect(function()
+    enabled = not enabled
+    toggle.Text = enabled and "Visual: ON" or "Visual: OFF"
+    toggle.BackgroundColor3 = enabled
+        and Color3.fromRGB(25, 155, 65)
+        or Color3.fromRGB(90, 90, 90)
+    stroke.Enabled = enabled
+end)
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(30, 30)
+close.Position = UDim2.new(1, -35, 0, 5)
+close.Text = "×"
+close.TextSize = 24
+close.BackgroundTransparency = 1
+close.TextColor3 = Color3.new(1, 1, 1)
+close.Parent = panel
+close.Activated:Connect(function()
+    panel.Visible = false
+end)
+
+local open = Instance.new("TextButton")
+open.Size = UDim2.fromOffset(70, 36)
+open.Position = UDim2.new(0, 12, 0.5, 0)
+open.Text = "100x"
+open.BackgroundColor3 = Color3.fromRGB(25, 155, 65)
+open.TextColor3 = Color3.new(1, 1, 1)
+open.Parent = gui
+round(open, 10)
+
+open.Activated:Connect(function()
+    panel.Visible = not panel.Visible
+end)
